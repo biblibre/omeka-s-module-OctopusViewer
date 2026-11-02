@@ -22,7 +22,7 @@ class PdfjsController extends AbstractActionController
         $escapeHtmlAttr = $viewHelpers->get('escapeHtmlAttr');
 
         $css_url = $serverUrl($assetUrl('css/pdfjs-viewer.css', 'OctopusViewer', $override = true));
-        $link = '<link rel="stylesheet" href="viewer.css">';
+        $link = '<link rel="stylesheet" href="viewer.css" />';
         $links = $link . sprintf('<link rel="stylesheet" href="%s">', $escapeHtmlAttr($css_url));
         $contents = str_replace($link, $links, $contents);
 
