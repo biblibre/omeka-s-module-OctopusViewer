@@ -19,7 +19,7 @@ if ($defaultMediaTitle === 'no_text') {
     <div
         class="octopusviewer-media-selector-element"
         title="<?php echo $this->escapeHtml($title); ?>"
-        data-media-id="<?php echo $media->id(); ?>"
+        data-media-id="<?= $this->escapeHtml($media->id()) ?>"
         data-octopusviewer-render-url="<?php echo $this->url('site/octopusviewer/default-id', ['controller' => 'media', 'id' => $media->id(), 'action' => 'render'], [], true); ?>"
         data-octopusviewer-info-url="<?php echo $this->url('site/octopusviewer/default-id', ['controller' => 'media', 'id' => $media->id(), 'action' => 'info'], [], true); ?>"
     >
@@ -27,7 +27,7 @@ if ($defaultMediaTitle === 'no_text') {
             <?php echo $this->thumbnail($media, 'square'); ?>
         </div>
         <div class="octopusviewer-title">
-            <span><?php echo $title; ?></span>
+            <span><?= $this->escapeHtml($title) ?></span>
         </div>
 
         <?php $showDownloadLink = $this->siteSetting('octopusviewer_show_download_link', '') ?: $this->setting('octopusviewer_show_download_link', 'no'); ?>

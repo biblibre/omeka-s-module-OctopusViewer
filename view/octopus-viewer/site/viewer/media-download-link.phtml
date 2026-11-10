@@ -1,6 +1,6 @@
 <?php if ($media->hasOriginal()): ?>
     <a class="octopusviewer-download" href="<?= $media->originalUrl() ?>" target="_blank" title="<?= $this->escapeHtml($this->translate('Download')) ?>">
         <i class="octopusviewer-icon-download"></i>
-        <span><?= $this->translate('Download') ?></span>
+        <span><?= $this->escapeHtml($this->translate('Download')) ?></span>
     </a>
 <?php endif; ?>
