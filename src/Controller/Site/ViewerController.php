@@ -31,7 +31,7 @@ class ViewerController extends AbstractActionController
 
         $view = new JsonModel(['media' => $medias]);
 
-        $this->getResponse()->getHeaders()->addHeaderLine('Access-Control-Allow-Origin', '*');
+        $this->addAccessControlAllowOriginHeader();
 
         return $view;
     }
@@ -51,7 +51,7 @@ class ViewerController extends AbstractActionController
         $view->setTerminal(true);
         $view->setVariable('medias', $medias);
 
-        $this->getResponse()->getHeaders()->addHeaderLine('Access-Control-Allow-Origin', '*');
+        $this->addAccessControlAllowOriginHeader();
 
         return $view;
     }
@@ -69,16 +69,39 @@ class ViewerController extends AbstractActionController
 
         $view = new JsonModel(['jsDependencies' => $jsDependencies]);
 
-        $this->getResponse()->getHeaders()->addHeaderLine('Access-Control-Allow-Origin', '*');
+        $this->addAccessControlAllowOriginHeader();
 
         return $view;
     }
 
     public function embedAction()
     {
+        $embedOriginAllowlist = $this->settings()->get('octopusviewer_embed_origin_allowlist', []);
+        if (in_array('*', $embedOriginAllowlist)) {
+            $response->getHeaders()->addHeaderLine('Content-Security-Policy', 'frame-ancestors *');
+        } else {
+            $frameAncestors = sprintf("'self' %s", implode(' ', $embedOriginAllowlist));
+            $response->getHeaders()->addHeaderLine('Content-Security-Policy', sprintf('frame-ancestors %s', $frameAncestors));
+        }
+
         $view = new ViewModel();
         $view->setTerminal(true);
 
         return $view;
+    }
+
+    protected function addAccessControlAllowOriginHeader()
+    {
+        $originHeader = $this->getRequest()->getHeaders()->get('Origin');
+        if ($originHeader === false) {
+            return;
+        }
+
+        $origin = $originHeader->getFieldValue();
+        $embedOriginAllowlist = $this->settings()->get('octopusviewer_embed_origin_allowlist', []);
+        if (in_array('*', $embedOriginAllowlist) || in_array($origin, $embedOriginAllowlist)) {
+            $this->getResponse()->getHeaders()->addHeaderLine('Access-Control-Allow-Origin', $origin);
+            $this->getResponse()->getHeaders()->addHeaderLine('Vary', 'Origin');
+        }
     }
 }

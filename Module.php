@@ -40,6 +40,7 @@ class Module extends AbstractModule
             'octopusviewer_show_media_info' => $settings->get('octopusviewer_show_media_info', 'auto'),
             'octopusviewer_default_media_title' => $settings->get('octopusviewer_default_media_title', 'auto'),
             'octopusviewer_show_download_link' => $settings->get('octopusviewer_show_download_link', 'no'),
+            'octopusviewer_embed_origin_allowlist' => $settings->get('octopusviewer_embed_origin_allowlist', []),
         ]);
 
         return $renderer->formCollection($form, false);
@@ -66,6 +67,7 @@ class Module extends AbstractModule
         $settings->set('octopusviewer_show_media_info', $formData['octopusviewer_show_media_info']);
         $settings->set('octopusviewer_default_media_title', $formData['octopusviewer_default_media_title']);
         $settings->set('octopusviewer_show_download_link', $formData['octopusviewer_show_download_link']);
+        $settings->set('octopusviewer_embed_origin_allowlist', $formData['octopusviewer_embed_origin_allowlist']);
 
         return true;
     }
@@ -121,6 +123,14 @@ class Module extends AbstractModule
             $sql = <<<'SQL'
             UPDATE site_setting SET value = REPLACE(value, 'media-info', 'controls')
             WHERE id = 'octopusviewer_show_download_link';
+            SQL;
+            $connection->exec($sql);
+        }
+
+        if (Comparator::lessThan($oldVersion, '0.10.5')) {
+            $sql = <<<'SQL'
+            INSERT IGNORE INTO setting (id, value)
+            VALUES('octopusviewer_embed_origin_allowlist', '["*"]')
             SQL;
             $connection->exec($sql);
         }

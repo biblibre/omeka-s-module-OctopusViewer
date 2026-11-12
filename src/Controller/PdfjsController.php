@@ -10,7 +10,13 @@ class PdfjsController extends AbstractActionController
     {
         $response = $this->getResponse();
 
-        $response->getHeaders()->addHeaderLine('Content-Security-Policy', "frame-ancestors *");
+        $embedOriginAllowlist = $this->settings()->get('octopusviewer_embed_origin_allowlist', []);
+        if (in_array('*', $embedOriginAllowlist)) {
+            $response->getHeaders()->addHeaderLine('Content-Security-Policy', 'frame-ancestors *');
+        } else {
+            $frameAncestors = sprintf("'self' %s", implode(' ', $embedOriginAllowlist));
+            $response->getHeaders()->addHeaderLine('Content-Security-Policy', sprintf('frame-ancestors %s', $frameAncestors));
+        }
 
         $filepath = dirname(__DIR__, 2) . '/asset/vendor/pdf.js/web/viewer.html';
         $contents = file_get_contents($filepath);

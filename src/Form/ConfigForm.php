@@ -144,6 +144,15 @@ class ConfigForm extends Form
             ],
         ]);
 
+        $this->add([
+            'type' => 'Omeka\Form\Element\ArrayTextarea',
+            'name' => 'octopusviewer_embed_origin_allowlist',
+            'options' => [
+                'label' => 'Sites allowed to embed viewer', // @translate
+                'info' => 'A list of sites that are allowed to embed the viewer, or "*" to allow everyone. One URL per line. For instance: "https://www.example.org".', // @translate
+            ],
+        ]);
+
         $this->getInputFilter()->add([
             'name' => 'octopusviewer_item_show',
             'required' => false,
