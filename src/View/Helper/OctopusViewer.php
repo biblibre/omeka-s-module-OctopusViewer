@@ -39,7 +39,7 @@ class OctopusViewer extends AbstractHelper
 
     public function forItem(ItemRepresentation $item)
     {
-        $media = $item->primaryMedia();
+        $media = $this->getItemFirstMedia($item);
         if (!$media) {
             return '';
         }
@@ -117,5 +117,22 @@ class OctopusViewer extends AbstractHelper
         ];
 
         return $view->partial('octopus-viewer/helper/octopusviewer/media-info', $args);
+    }
+
+    /**
+     * Returns the item's primary media, or the first available media
+     *
+     * This is useful when trying to fetch the first media of an item when its
+     * primary media is private and it has other media that are public.
+     */
+    public function getItemFirstMedia(ItemRepresentation $item): ?MediaRepresentation
+    {
+        $media = $item->primaryMedia();
+        if (!$media) {
+            $view = $this->getView();
+            $media = $view->api()->searchOne('media', ['item_id' => $item->id(), 'sort_by' => 'id'])->getContent();
+        }
+
+        return $media;
     }
 }

@@ -22,7 +22,7 @@ class OctopusViewerMediaView implements ResourcePageBlockLayoutInterface
     {
         if ($resource instanceof ItemRepresentation) {
             $item = $resource;
-            $media = $item->primaryMedia();
+            $media = $view->octopusViewer()->getItemFirstMedia($item);
             if (!$media) {
                 return '';
             }

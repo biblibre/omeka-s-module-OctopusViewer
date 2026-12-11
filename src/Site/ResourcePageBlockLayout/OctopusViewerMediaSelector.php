@@ -4,6 +4,7 @@ namespace OctopusViewer\Site\ResourcePageBlockLayout;
 use Laminas\View\Renderer\PhpRenderer;
 use Omeka\Site\ResourcePageBlockLayout\ResourcePageBlockLayoutInterface;
 use Omeka\Api\Representation\AbstractResourceEntityRepresentation;
+use Omeka\Api\Representation\ItemRepresentation;
 
 class OctopusViewerMediaSelector implements ResourcePageBlockLayoutInterface
 {
@@ -19,7 +20,11 @@ class OctopusViewerMediaSelector implements ResourcePageBlockLayoutInterface
 
     public function render(PhpRenderer $view, AbstractResourceEntityRepresentation $resource): string
     {
-        $media = $resource->primaryMedia();
+        if (!$resource instanceof ItemRepresentation) {
+            return '';
+        }
+
+        $media = $view->octopusViewer()->getItemFirstMedia($resource);
         if (!$media) {
             return '';
         }
