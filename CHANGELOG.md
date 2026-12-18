@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## [0.10.6] - 2026-12-18
 
 - Fix viewer embed route
 - Re-hide download and print buttons in the pdf viewer (they were accidentally reintroduced)
@@ -179,6 +179,7 @@ directory and do a fresh install of OctopusViewer
 
 Initial release
 
+[0.10.6]: https://github.com/biblibre/omeka-s-module-OctopusViewer/releases/tag/v0.10.6
 [0.10.5]: https://github.com/biblibre/omeka-s-module-OctopusViewer/releases/tag/v0.10.5
 [0.10.4]: https://github.com/biblibre/omeka-s-module-OctopusViewer/releases/tag/v0.10.4
 [0.10.3]: https://github.com/biblibre/omeka-s-module-OctopusViewer/releases/tag/v0.10.3
