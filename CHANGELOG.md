@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## Unreleased
 
 - Fix viewer embed route
+- Re-hide download and print buttons in the pdf viewer (they were accidentally reintroduced)
 
 ## [0.10.5] - 2026-11-30
 

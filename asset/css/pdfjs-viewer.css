@@ -2,16 +2,16 @@
     display: none;
 }
 
-#print, #secondaryToolbar #secondaryPrint {
+#printButton, #secondaryToolbar #secondaryPrint {
     display: none;
 }
 
-#download, #secondaryToolbar #secondaryDownload {
+#downloadButton, #secondaryToolbar #secondaryDownload {
     display: none;
 }
 
-#download + .verticalToolbarSeparator,
-#secondaryDownload + .horizontalToolbarSeparator {
+#toolbarViewerRight > .verticalToolbarSeparator,
+#secondaryToolbarButtonContainer > .visibleMediumView + .horizontalToolbarSeparator {
     display: none;
 }
 
