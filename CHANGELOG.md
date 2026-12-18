@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fix viewer embed route
 - Re-hide download and print buttons in the pdf viewer (they were accidentally reintroduced)
 - Fix viewer not showing when primary media is private
+- Prevent another (low likelihood) XSS vulnerability
 
 ## [0.10.5] - 2026-11-30
 
