@@ -76,6 +76,7 @@ class ViewerController extends AbstractActionController
 
     public function embedAction()
     {
+        $response = $this->getResponse();
         $embedOriginAllowlist = $this->settings()->get('octopusviewer_embed_origin_allowlist', []);
         if (in_array('*', $embedOriginAllowlist)) {
             $response->getHeaders()->addHeaderLine('Content-Security-Policy', 'frame-ancestors *');

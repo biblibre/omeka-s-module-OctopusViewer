@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<phpunit bootstrap="test/bootstrap.php" colors="true" backupGlobals="false">
+    <testsuites>
+        <testsuite name="OctopusViewer">
+            <directory>test/OctopusViewer</directory>
+        </testsuite>
+    </testsuites>
+    <filter>
+        <whitelist>
+            <file>Module.php</file>
+            <directory suffix=".php">src</directory>
+        </whitelist>
+    </filter>
+    <logging>
+        <log type="coverage-text" target="php://stdout" showOnlySummary="true"/>
+    </logging>
+</phpunit>
