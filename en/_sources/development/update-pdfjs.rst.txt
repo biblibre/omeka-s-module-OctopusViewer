@@ -14,7 +14,7 @@ To update PDF.js:
 
     unzip pdfjs-<VERSION>-dist.zip -d asset/vendor/pdf.js
 
-4. Edit ``asset/vendor/pdf.js/web/viewer.js`` and add
+4. Edit ``asset/vendor/pdf.js/web/viewer.mjs`` and add
    ``window.location.origin`` to ``HOSTED_VIEWER_ORIGINS``. It should look like
    this::
 

@@ -98,7 +98,7 @@
 </pre></div>
 </div>
 </li>
-<li><p>Edit <code class="docutils literal notranslate"><span class="pre">asset/vendor/pdf.js/web/viewer.js</span></code> and add
+<li><p>Edit <code class="docutils literal notranslate"><span class="pre">asset/vendor/pdf.js/web/viewer.mjs</span></code> and add
 <code class="docutils literal notranslate"><span class="pre">window.location.origin</span></code> to <code class="docutils literal notranslate"><span class="pre">HOSTED_VIEWER_ORIGINS</span></code>. It should look like
 this:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">const</span> <span class="n">HOSTED_VIEWER_ORIGINS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;null&quot;</span><span class="p">,</span> <span class="s2">&quot;http://mozilla.github.io&quot;</span><span class="p">,</span> <span class="s2">&quot;https://mozilla.github.io&quot;</span><span class="p">,</span> <span class="n">window</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">origin</span><span class="p">];</span>
